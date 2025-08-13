@@ -1,19 +1,22 @@
+// src/main.tsx
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import { ConfigProvider, App as AntApp } from "antd";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "antd/dist/reset.css";
-import TenantList from "./components/tenant-list";
 
-const router = createBrowserRouter([
-  { path: "/", element: <TenantList /> },
-]);
+import { AuthProvider } from "./auth/auth-context";
+import App from "./App"; // rotaları App içinde tanımlayacağız
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ConfigProvider>
       <AntApp>
-        <RouterProvider router={router} />
+        <BrowserRouter>
+          <AuthProvider>
+            <App />
+          </AuthProvider>
+        </BrowserRouter>
       </AntApp>
     </ConfigProvider>
   </React.StrictMode>
